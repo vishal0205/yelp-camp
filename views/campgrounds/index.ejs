@@ -1,0 +1,50 @@
+<% layout('layouts/boilerplate')%>
+
+<div class="container">
+    <h1 class="text-center mb-4">All Campgrounds</h1>
+    
+    <div class="text-center mb-4">
+        <a href="/campgrounds/new" class="btn btn-success">Add New Campground</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        <% for (let campground of campgrounds){%>
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                <% if(campground.images.length) { %>
+                <img class="card-img-top" alt="" src="<%=campground.images[0].url%>" 
+                     style="height: 200px; object-fit: cover;">
+                <% } else { %>
+                <img class="card-img-top" alt="Default campground image" 
+                     src="https://res.cloudinary.com/douqbebwk/image/upload/v1600103881/YelpCamp/lz8jjv2gyyg1urbjqf8w.png"
+                     style="height: 200px; object-fit: cover;">
+                <% } %>
+                <div class="card-body">
+                    <h5 class="card-title"><%= campground.title %></h5>
+                    <p class="card-text text-muted"><%= campground.description.substring(0, 100) %>...</p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> <%= campground.location%>
+                        </small>
+                    </p>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a class="btn btn-primary btn-sm w-100" href="/campgrounds/<%=campground._id%>">
+                        View Campground
+                    </a>
+                </div>
+            </div>
+        </div>
+        <% }%>
+    </div>
+</div>
+
+<style>
+    .hover-card {
+        transition: all 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+    }
+</style>
